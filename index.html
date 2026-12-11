@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Producer Studio ID — Didukung YuE2</title>
+  <title>Producer Studio ID — Studio Musik YuE2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -20,10 +20,10 @@
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
   </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden select-none">
+<body class="h-screen flex flex-col overflow-hidden">
 
-  <!-- TOP NAVBAR -->
-  <header class="h-14 border-b border-zinc-800 bg-zinc-950/90 px-4 flex items-center justify-between shrink-0">
+  <!-- HEADER -->
+  <header class="h-14 border-b border-zinc-800 bg-zinc-950/95 px-4 flex items-center justify-between shrink-0">
     <div class="flex items-center gap-3">
       <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
         <i data-lucide="disc-3" class="w-5 h-5 text-white animate-spin" style="animation-duration: 12s;"></i>
@@ -31,73 +31,70 @@
       <div>
         <div class="flex items-center gap-2">
           <span class="font-bold tracking-tight text-sm sm:text-base">Producer<span class="text-emerald-400">.id</span></span>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">YuE2-3B Engine</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">YuE2 Workflow</span>
         </div>
-        <p class="text-[11px] text-zinc-400 hidden sm:block">Studio Musik AI Kolaboratif & Perencanaan Skor Simbolik</p>
+        <p class="text-[11px] text-zinc-400 hidden sm:block">Komposisi Lirik, Skor Simbolik ABC & Aransemen AI</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
       <button onclick="toggleModal('apiModal')" id="statusBadge" class="flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition">
         <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-        <span id="statusText">Mode Browser (Pratinjau ABC)</span>
+        <span id="statusText">Mode Browser (ABC + Ekspor)</span>
         <i data-lucide="settings-2" class="w-3.5 h-3.5 text-zinc-400"></i>
       </button>
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE -->
+  <!-- WORKSPACE UTAMA -->
   <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
-    <!-- KOLOM 1: AGEN PRODUSER (CHAT & IDEASI ALA PRODUCER.AI) -->
-    <section class="w-full lg:w-[360px] border-b lg:border-b-0 lg:border-r border-zinc-800 bg-zinc-950 flex flex-col h-[42%] lg:h-full shrink-0">
+    <!-- PANEL KIRI: AGEN PRODUSER -->
+    <section class="w-full lg:w-[350px] border-b lg:border-b-0 lg:border-r border-zinc-800 bg-zinc-950 flex flex-col h-[40%] lg:h-full shrink-0">
       <div class="p-3 border-b border-zinc-800/80 flex items-center justify-between">
         <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i> Agen Produser AI
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i> Agen Produser
         </span>
-        <button onclick="resetChat()" class="text-xs text-zinc-500 hover:text-zinc-300">Reset</button>
+        <button onclick="resetChat()" class="text-xs text-zinc-500 hover:text-zinc-300">Bersihkan</button>
       </div>
 
       <div id="chatBox" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-sm">
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 text-zinc-300 leading-relaxed">
-          Halo! Saya asisten produser musik Anda berbasis arsitektur <b>YuE2</b>. Ceritakan konsep lagu, suasana, atau genre yang Anda inginkan—atau pilih templat cepat di bawah ini.
+          Selamat datang di <b>Producer.id</b>. Tulis ide lagu, nuansa emosi, atau pilih templat di bawah untuk menyusun lirik, gaya musik, dan skor ABC ala <b>YuE2</b>.
         </div>
       </div>
 
-      <!-- Prompt Cepat -->
       <div class="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-zinc-900">
-        <button onclick="applyPreset('pop_indo')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300">🎸 Pop Indie Senja</button>
-        <button onclick="applyPreset('synth_retro')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300">🎹 Synthwave 80an</button>
-        <button onclick="applyPreset('jazz_cover')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300">🎷 Reharmonisasi Jazz</button>
+        <button onclick="applyPreset('pop_indo')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300">🎸 Pop Akustik</button>
+        <button onclick="applyPreset('synth_retro')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300">🎹 Synthwave</button>
+        <button onclick="applyPreset('jazz_cover')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300">🎷 Cover Jazz</button>
       </div>
 
-      <!-- Input Chat -->
       <form onsubmit="handleChat(event)" class="p-3 border-t border-zinc-800 bg-zinc-950 flex gap-2">
-        <input id="chatInput" type="text" placeholder="Contoh: Buatkan lagu pop akustik tentang kopi pagi..."
+        <input id="chatInput" type="text" placeholder="Ketik arahan aransemen atau lirik..."
           class="flex-1 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <button type="submit" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1 transition">
+        <button type="submit" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition">
           <i data-lucide="send" class="w-3.5 h-3.5"></i>
         </button>
       </form>
     </section>
 
-    <!-- KOLOM 2: WORKBENCH KOMPOSISI (STYLE, LIRIK, & EDITOR SKOR ABC YuE2) -->
+    <!-- PANEL TENGAH: KOMPOSISI & SKOR ABC -->
     <section class="flex-1 flex flex-col bg-[#0c0c0f] overflow-y-auto">
-      <!-- Tabs -->
-      <div class="px-4 pt-3 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/50 sticky top-0 z-10">
+      <div class="px-4 pt-3 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60 sticky top-0 z-10">
         <div class="flex gap-4">
           <button onclick="switchTab('compose')" id="tab-compose" class="pb-2.5 text-xs font-semibold border-b-2 border-emerald-500 text-emerald-400">1. Lirik & Gaya</button>
-          <button onclick="switchTab('score')" id="tab-score" class="pb-2.5 text-xs font-semibold border-b-2 border-transparent text-zinc-400 hover:text-zinc-200">2. Skor Simbolik (ABC)</button>
-          <button onclick="switchTab('cover')" id="tab-cover" class="pb-2.5 text-xs font-semibold border-b-2 border-transparent text-zinc-400 hover:text-zinc-200">3. Cover & Remix</button>
+          <button onclick="switchTab('score')" id="tab-score" class="pb-2.5 text-xs font-semibold border-b-2 border-transparent text-zinc-400 hover:text-zinc-200">2. Skor ABC</button>
+          <button onclick="switchTab('cover')" id="tab-cover" class="pb-2.5 text-xs font-semibold border-b-2 border-transparent text-zinc-400 hover:text-zinc-200">3. Cover / Referensi</button>
         </div>
         <div class="pb-2 flex items-center gap-2">
-          <button onclick="exportYuE2Json()" title="Unduh konfigurasi request.json untuk dijalankan di server YuE2" class="text-[11px] px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center gap-1">
-            <i data-lucide="download" class="w-3 h-3"></i> Ekspor JSON YuE2
+          <button onclick="exportYuE2Bundle()" class="text-[11px] px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center gap-1">
+            <i data-lucide="download" class="w-3 h-3"></i> Unduh JSON & ABC
           </button>
         </div>
       </div>
 
-      <!-- TAB 1: LIRIK & GAYA -->
+      <!-- TAB 1 -->
       <div id="panel-compose" class="p-4 space-y-4 flex-1">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -106,44 +103,38 @@
               class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Mode Perencanaan YuE2 (<span class="mono text-emerald-400">cot</span>)</label>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Mode Perencanaan (<span class="mono text-emerald-400">cot</span>)</label>
             <select id="cotMode" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500">
-              <option value="full">cot="full" — Rencana Melodi & Akor (Rekomendasi)</option>
-              <option value="melody">cot="melody" — Melodi Terkunci, Aransemen Bebas (Cover)</option>
-              <option value="off">cot="off" — Generasi Langsung Tanpa Skor ABC</option>
+              <option value="full">cot="full" — Rencana Melodi & Akor</option>
+              <option value="melody">cot="melody" — Melodi Bebas (Cover / Remix)</option>
+              <option value="off">cot="off" — Generasi Langsung</option>
             </select>
           </div>
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-medium text-zinc-300">Tag Gaya Musik (Genre, Instrumen, Mood, Vokal)</label>
-            <span class="text-[11px] text-zinc-500">Pisahkan dengan koma/spasi</span>
-          </div>
-          <input id="styleTags" type="text" value="Indonesian indie pop, warm male vocal, acoustic guitar, soft Rhodes piano, uplifting, mellow groove, 98 BPM"
+          <label class="block text-xs font-medium text-zinc-300 mb-1.5">Tag Gaya Musik</label>
+          <input id="styleTags" type="text" value="Indonesian indie pop, warm male vocal, acoustic guitar, soft Rhodes piano, 98 BPM"
             class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <div class="flex-1 flex flex-col">
+        <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-medium text-zinc-300">Struktur Lirik (Gunakan tag <span class="mono text-emerald-400">[verse]</span>, <span class="mono text-emerald-400">[chorus]</span>, <span class="mono text-emerald-400">[bridge]</span>)</label>
+            <label class="text-xs font-medium text-zinc-300">Lirik & Struktur Bagian</label>
             <button onclick="insertSectionTag('[chorus]')" class="text-[11px] text-emerald-400 hover:underline">+ Sisipkan [chorus]</button>
           </div>
-          <textarea id="lyricsInput" rows="9"
+          <textarea id="lyricsInput" rows="8"
             class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-xs mono text-zinc-100 leading-relaxed focus:outline-none focus:border-emerald-500">[verse]
 Lampu jalan mulai menyala perlahan
 Sisa hujan membasahi trotoar kota
 Langkah kaki mencari arah pulang
-Menyimpan cerita di balik senja
 
 [chorus]
 Biarkan nada ini mengalir tenang
 Menyapa hati yang sempat bimbang
-Esok pagi mentari kan kembali terang
-Kita melangkah tanpa ragu lagi</textarea>
+Esok pagi mentari kan kembali terang</textarea>
         </div>
 
-        <!-- Parameter Lanjutan Producer.ai -->
         <div class="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
@@ -153,13 +144,13 @@ Kita melangkah tanpa ragu lagi</textarea>
           </div>
           <div>
             <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
-              <span>Eksperimental (Weirdness)</span><span id="valWeird" class="mono text-zinc-200">0.35</span>
+              <span>Variasi (Weirdness)</span><span id="valWeird" class="mono text-zinc-200">0.35</span>
             </div>
             <input type="range" min="0.0" max="1.0" step="0.05" value="0.35" oninput="document.getElementById('valWeird').innerText=this.value" class="w-full accent-emerald-500" />
           </div>
           <div>
             <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
-              <span>Seed Acak</span>
+              <span>Seed</span>
               <button type="button" onclick="document.getElementById('seedInput').value=Math.floor(Math.random()*99999)" class="text-emerald-400 hover:underline">Acak</button>
             </div>
             <input id="seedInput" type="number" value="42" class="w-full bg-zinc-950 border border-zinc-800 rounded px-2 py-1 text-xs mono text-zinc-200" />
@@ -167,59 +158,55 @@ Kita melangkah tanpa ragu lagi</textarea>
         </div>
       </div>
 
-      <!-- TAB 2: SKOR SIMBOLIK ABC (WHITE-BOX GENERATION YuE2) -->
+      <!-- TAB 2 -->
       <div id="panel-score" class="p-4 space-y-3 hidden">
-        <div class="p-3 rounded-lg bg-emerald-950/30 border border-emerald-800/40 text-xs text-emerald-200 flex items-start justify-between gap-3">
-          <div>
-            <b>White-Box Music Generation (YuE2):</b> Anda dapat memeriksa atau mengubah notasi akor, melodi, maupun tempo (<code>Q:</code>) dalam format ABC sebelum dirender menjadi audio penuh.
-          </div>
+        <div class="p-3 rounded-lg bg-emerald-950/30 border border-emerald-800/40 text-xs text-emerald-200 flex items-center justify-between gap-3">
+          <span>Edit notasi akor, melodi, atau tempo (<code class="mono">Q:</code>) dalam format ABC sebelum render.</span>
           <button onclick="previewAbcSynth()" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium flex items-center gap-1.5">
-            <i data-lucide="play" class="w-3.5 h-3.5"></i> Dengar Melodi ABC
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> Putar Melodi
           </button>
         </div>
-        <textarea id="abcScoreInput" rows="13" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-xs mono text-emerald-300 leading-relaxed focus:outline-none focus:border-emerald-500">X:1
+        <textarea id="abcScoreInput" rows="12" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-xs mono text-emerald-300 leading-relaxed focus:outline-none focus:border-emerald-500">X:1
 T:Langkah di Kota Hujan
 M:4/4
 L:1/8
 Q:1/4=98
 K:C
 V:Vocal
-"C" E2 G2 A2 G2 | "Am7" E2 D2 C4 | "Fmaj7" A2 c2 B2 A2 | "G" G6 z2 |
-"C" E2 G2 c2 B2 | "Am7" A2 G2 E4 | "Dm7" F2 A2 "G7" G2 B,2 | "C" C6 z2 |]</textarea>
+"C" E2 G2 A2 G2 | "Am7" E2 D2 C4 | "Fmaj7" A2 c2 B2 A2 | "G" G6 z2 |]</textarea>
       </div>
 
-      <!-- TAB 3: ZERO-SHOT COVER & REMIX -->
+      <!-- TAB 3 -->
       <div id="panel-cover" class="p-4 space-y-4 hidden">
         <div class="border-2 border-dashed border-zinc-800 rounded-xl p-6 text-center hover:border-emerald-500/50 transition">
           <i data-lucide="upload-cloud" class="w-8 h-8 text-zinc-400 mx-auto mb-2"></i>
-          <p class="text-xs font-medium text-zinc-200">Unggah Audio Referensi atau File Skor (.abc / .wav / .mp3)</p>
-          <p class="text-[11px] text-zinc-500 mt-1">Alur YuE2 Cover: Audio ditranskripsi via SheetSage2 ke skor ABC tanpa akor, lalu dirender ulang dengan gaya vokal & instrumen baru.</p>
+          <p class="text-xs font-medium text-zinc-200">Unggah Berkas Skor (.abc) atau Audio Referensi (.wav / .mp3)</p>
+          <p class="text-[11px] text-zinc-500 mt-1">Gunakan mode <span class="mono">cot="melody"</span> untuk mempertahankan garis melodi utama saat mengganti gaya aransemen.</p>
           <input type="file" id="refFile" accept=".abc,.wav,.mp3,.flac" onchange="handleFileUpload(this)" class="hidden" />
-          <button onclick="document.getElementById('refFile').click()" class="mt-3 px-4 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200">Pilih File</button>
+          <button onclick="document.getElementById('refFile').click()" class="mt-3 px-4 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200">Pilih Berkas</button>
           <p id="uploadedFileName" class="text-xs text-emerald-400 mt-2"></p>
         </div>
       </div>
 
-      <!-- ACTION BAR BAWAH -->
+      <!-- BAR AKSI -->
       <div class="p-4 border-t border-zinc-800 bg-zinc-950/90 mt-auto flex items-center justify-between gap-3">
         <div class="text-xs text-zinc-400">
-          Durasi target: <span class="text-zinc-200 font-medium">~60–180 detik</span> • Output: <span class="text-zinc-200 font-medium">48 kHz Stereo</span>
+          Output target: <span class="text-zinc-200 font-medium">48 kHz Stereo</span> • Format: <span class="text-zinc-200 font-medium">WAV / ABC / JSON</span>
         </div>
         <button onclick="generateSong()" id="btnGenerate" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition">
-          <i data-lucide="wand-2" class="w-4 h-4"></i> Buat Lagu Sekarang
+          <i data-lucide="wand-2" class="w-4 h-4"></i> Buat Lagu
         </button>
       </div>
     </section>
 
-    <!-- KOLOM 3: PUSTAKA LAGU & HASIL RENDER -->
+    <!-- PANEL KANAN: PUSTAKA & PEMUTAR -->
     <section class="w-full lg:w-[320px] border-t lg:border-t-0 lg:border-l border-zinc-800 bg-zinc-950 flex flex-col shrink-0">
       <div class="p-3 border-b border-zinc-800 flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Pustaka Karya</span>
-        <span id="trackCount" class="text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400">2 Lagu</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Pustaka Lagu</span>
+        <span id="trackCount" class="text-[11px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400">1 Lagu</span>
       </div>
 
       <div id="trackList" class="flex-1 overflow-y-auto p-3 space-y-2.5">
-        <!-- Item Lagu Default -->
         <div onclick="playTrack(0)" class="p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800/90 border border-zinc-800 cursor-pointer transition group">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-zinc-100 group-hover:text-emerald-400 transition">Langkah di Kota Hujan</span>
@@ -227,60 +214,47 @@ V:Vocal
           </div>
           <p class="text-[11px] text-zinc-400 truncate mt-1">Indonesian indie pop, warm male vocal...</p>
           <div class="flex items-center justify-between mt-2 text-[10px] text-zinc-500">
-            <span>Seed #42 • 98 BPM</span>
-            <span class="text-emerald-400 flex items-center gap-1"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Putar</span>
-          </div>
-        </div>
-
-        <div onclick="playTrack(1)" class="p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800/90 border border-zinc-800 cursor-pointer transition group">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-zinc-100 group-hover:text-emerald-400 transition">Malam Neon Bandung</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 mono">cot:melody</span>
-          </div>
-          <p class="text-[11px] text-zinc-400 truncate mt-1">80s synthwave, analog bass, female vocal...</p>
-          <div class="flex items-center justify-between mt-2 text-[10px] text-zinc-500">
-            <span>Seed #108 • 118 BPM</span>
+            <span>Seed #42</span>
             <span class="text-emerald-400 flex items-center gap-1"><i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Putar</span>
           </div>
         </div>
       </div>
 
-      <!-- PLAYER BAR -->
       <div class="p-3.5 border-t border-zinc-800 bg-zinc-900/70">
         <div class="flex items-center justify-between mb-2">
           <div class="truncate pr-2">
             <div id="nowPlayingTitle" class="text-xs font-bold text-zinc-100 truncate">Siap Memutar</div>
-            <div id="nowPlayingMeta" class="text-[10px] text-zinc-400 truncate">Pilih lagu atau klik Buat Lagu</div>
+            <div id="nowPlayingMeta" class="text-[10px] text-zinc-400 truncate">Klik lagu atau tombol Buat Lagu</div>
           </div>
           <button onclick="previewAbcSynth()" class="w-8 h-8 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-center shrink-0">
             <i data-lucide="play" class="w-4 h-4 fill-current"></i>
           </button>
         </div>
         <audio id="realAudioPlayer" controls class="w-full h-8 hidden"></audio>
-        <div id="synthProgress" class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+        <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
           <div id="synthBar" class="h-full bg-emerald-500 w-0 transition-all duration-300"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL KONFIGURASI BACKEND YuE2 -->
+  <!-- MODAL ENDPOINT BACKEND -->
   <div id="apiModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-zinc-100">Hubungkan Server GPU YuE2</h3>
+        <h3 class="text-sm font-bold text-zinc-100">Pengaturan Endpoint YuE2</h3>
         <button onclick="toggleModal('apiModal')" class="text-zinc-400 hover:text-zinc-200"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <p class="text-xs text-zinc-400 leading-relaxed">
-        GitHub Pages menjalankan antarmuka statis. Untuk merender vokal & instrumen penuh (48 kHz), masukkan URL API FastAPI / Gradio dari repositori <b>CatalogId/YuE</b> Anda (misalnya via Google Colab, Hugging Face Space, atau tunnel lokal).
+        GitHub Pages bersifat statis. Hubungkan URL API server GPU YuE2 Anda (misalnya FastAPI / Gradio) bila ingin merender audio penuh langsung dari tombol <b>Buat Lagu</b>.
       </p>
       <div>
-        <label class="block text-xs font-medium text-zinc-300 mb-1">URL Endpoint YuE2 (POST /api/generate)</label>
-        <input id="apiEndpointInput" type="url" placeholder="https://xxxx.gradio.live/api/generate"
+        <label class="block text-xs font-medium text-zinc-300 mb-1">URL Endpoint (POST)</label>
+        <input id="apiEndpointInput" type="url" placeholder="https://contoh-server-yue2.hf.space/generate"
           class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs mono text-zinc-100 focus:outline-none focus:border-emerald-500" />
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="saveEndpoint()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Simpan Koneksi</button>
+        <button onclick="saveEndpoint()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Simpan</button>
       </div>
     </div>
   </div>
@@ -289,22 +263,13 @@ V:Vocal
     lucide.createIcons();
 
     let yue2Endpoint = localStorage.getItem('yue2_endpoint') || '';
-    const tracks = [
-      {
-        title: "Langkah di Kota Hujan",
-        style: "Indonesian indie pop, warm male vocal, acoustic guitar, soft Rhodes piano, 98 BPM",
-        cot: "full",
-        seed: 42,
-        abc: `X:1\nT:Langkah di Kota Hujan\nM:4/4\nL:1/8\nQ:1/4=98\nK:C\nV:Vocal\n"C" E2 G2 A2 G2 | "Am7" E2 D2 C4 | "Fmaj7" A2 c2 B2 A2 | "G" G6 z2 |]`
-      },
-      {
-        title: "Malam Neon Bandung",
-        style: "80s synthwave, analog bass, female vocal, nostalgic synth pads, 118 BPM",
-        cot: "melody",
-        seed: 108,
-        abc: `X:1\nT:Malam Neon Bandung\nM:4/4\nL:1/8\nQ:1/4=118\nK:Am\nV:Vocal\n"Am" A2 c2 e2 d2 | "F" c2 A2 G4 | "C" G2 E2 G2 A2 | "Em" B6 z2 |]`
-      }
-    ];
+    const tracks = [{
+      title: "Langkah di Kota Hujan",
+      style: "Indonesian indie pop, warm male vocal, acoustic guitar, soft Rhodes piano, 98 BPM",
+      cot: "full",
+      seed: 42,
+      abc: `X:1\nT:Langkah di Kota Hujan\nM:4/4\nL:1/8\nQ:1/4=98\nK:C\nV:Vocal\n"C" E2 G2 A2 G2 | "Am7" E2 D2 C4 | "Fmaj7" A2 c2 B2 A2 | "G" G6 z2 |]`
+    }];
 
     if (yue2Endpoint) {
       document.getElementById('apiEndpointInput').value = yue2Endpoint;
@@ -316,10 +281,10 @@ V:Vocal
       const text = document.getElementById('statusText');
       if (connected) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        text.innerText = 'Terhubung ke GPU YuE2';
+        text.innerText = 'Endpoint Aktif';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        text.innerText = 'Mode Browser (Pratinjau ABC)';
+        text.innerText = 'Mode Browser (ABC + Ekspor)';
       }
     }
 
@@ -358,18 +323,18 @@ V:Vocal
     function applyPreset(type) {
       if (type === 'pop_indo') {
         document.getElementById('songTitle').value = 'Senja di Braga';
-        document.getElementById('styleTags').value = 'Indonesian acoustic pop, warm male vocal, fingerstyle guitar, gentle strings, 92 BPM';
+        document.getElementById('styleTags').value = 'Indonesian acoustic pop, warm male vocal, fingerstyle guitar, 92 BPM';
         document.getElementById('lyricsInput').value = `[verse]\nKopi hangat di sudut jalan Braga\nMenemani rintik hujan yang reda\n\n[chorus]\nSemua cerita tersimpan rapi\nDalam melodi yang tak pernah pergi`;
       } else if (type === 'synth_retro') {
         document.getElementById('songTitle').value = 'Cahaya Kota 1988';
-        document.getElementById('styleTags').value = 'Synthwave, retrowave, punchy snare, analog arpeggio, energetic female vocal, 120 BPM';
+        document.getElementById('styleTags').value = 'Synthwave, retrowave, analog arpeggio, energetic female vocal, 120 BPM';
         document.getElementById('lyricsInput').value = `[verse]\nLampu neon memantul di kaca\nMelaju cepat menembus malam\n\n[chorus]\nTerus berlari mengejar bintang\nTakkan berhenti sampai pagi datang`;
       } else if (type === 'jazz_cover') {
         document.getElementById('cotMode').value = 'melody';
-        document.getElementById('styleTags').value = 'Smooth jazz, upright bass, brushed drums, warm Rhodes, saxophone solo, 105 BPM';
+        document.getElementById('styleTags').value = 'Smooth jazz, upright bass, Rhodes piano, saxophone, 105 BPM';
         switchTab('score');
       }
-      appendChat('ai', 'Templat telah diterapkan ke panel komposisi. Anda dapat langsung mengedit lirik, gaya, atau skor ABC-nya.');
+      appendChat('ai', 'Templat diterapkan ke panel komposisi.');
     }
 
     function appendChat(sender, text) {
@@ -392,24 +357,19 @@ V:Vocal
       input.value = '';
 
       setTimeout(() => {
-        if (msg.toLowerCase().includes('jazz') || msg.toLowerCase().includes('akor')) {
-          document.getElementById('styleTags').value += ', jazz harmony, seventh chords';
-          appendChat('ai', 'Siap! Saya menambahkan nuansa <b>jazz harmony</b> pada tag gaya. Buka tab <b>2. Skor Simbolik (ABC)</b> untuk melihat atau mengubah progresi akornya.');
-        } else {
-          document.getElementById('styleTags').value = `Indonesian modern pop, expressive vocal, ${msg}, studio mix, 100 BPM`;
-          appendChat('ai', `Gaya produksi telah diperbarui sesuai arahan: <i>"${msg}"</i>. Klik <b>Buat Lagu Sekarang</b> untuk memproses.`);
-        }
-      }, 400);
+        document.getElementById('styleTags').value = `Indonesian modern pop, expressive vocal, ${msg}, 100 BPM`;
+        appendChat('ai', `Tag gaya diperbarui dengan: <i>"${msg}"</i>. Silakan klik <b>Buat Lagu</b> atau unduh paket JSON/ABC.`);
+      }, 300);
     }
 
     function resetChat() {
-      document.getElementById('chatBox').innerHTML = `<div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 text-zinc-300">Sesi baru dimulai. Apa tema lagu yang ingin kita buat?</div>`;
+      document.getElementById('chatBox').innerHTML = `<div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 text-zinc-300">Percakapan direset. Silakan masukkan konsep lagu baru.</div>`;
     }
 
     function handleFileUpload(input) {
       if (input.files && input.files[0]) {
         const file = input.files[0];
-        document.getElementById('uploadedFileName').innerText = `Terpilih: ${file.name}`;
+        document.getElementById('uploadedFileName').innerText = `Berkas: ${file.name}`;
         document.getElementById('cotMode').value = 'melody';
         if (file.name.endsWith('.abc')) {
           const reader = new FileReader();
@@ -422,7 +382,6 @@ V:Vocal
       }
     }
 
-    // Pemutar melodi ABC ringan berbasis Web Audio API (jalan 100% di GitHub Pages)
     function previewAbcSynth() {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const notes = [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63];
@@ -450,13 +409,14 @@ V:Vocal
     function playTrack(index) {
       const t = tracks[index];
       document.getElementById('nowPlayingTitle').innerText = t.title;
-      document.getElementById('nowPlayingMeta').innerText = `${t.style}`;
+      document.getElementById('nowPlayingMeta').innerText = t.style;
       document.getElementById('abcScoreInput').value = t.abc;
       previewAbcSynth();
     }
 
-    function exportYuE2Json() {
+    function exportYuE2Bundle() {
       const payload = {
+        title: document.getElementById('songTitle').value,
         style: document.getElementById('styleTags').value,
         lyrics: document.getElementById('lyricsInput').value,
         cot: document.getElementById('cotMode').value,
@@ -480,7 +440,7 @@ V:Vocal
 
       const btn = document.getElementById('btnGenerate');
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Merencanakan Skor...`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Memproses...`;
       lucide.createIcons();
 
       if (yue2Endpoint) {
@@ -488,7 +448,7 @@ V:Vocal
           const res = await fetch(yue2Endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ style, lyrics, cot, abc, seed })
+            body: JSON.stringify({ title, style, lyrics, cot, abc, seed })
           });
           const data = await res.json();
           if (data.audio_url) {
@@ -497,21 +457,21 @@ V:Vocal
             player.classList.remove('hidden');
             player.play();
           }
-          appendChat('ai', `Lagu <b>${title}</b> selesai dirender oleh server YuE2!`);
+          appendChat('ai', `Selesai: <b>${title}</b> diproses melalui endpoint.`);
         } catch (err) {
-          appendChat('ai', `Gagal menghubungi endpoint YuE2 (${err.message}). Beralih ke pratinjau skor ABC lokal.`);
+          appendChat('ai', `Koneksi endpoint gagal (${err.message}). Memutar pratinjau ABC lokal.`);
           previewAbcSynth();
         }
       } else {
-        await new Promise(r => setTimeout(r, 900));
+        await new Promise(r => setTimeout(r, 700));
         tracks.unshift({ title, style, cot, seed, abc: abc || '' });
         renderTrackList();
         playTrack(0);
-        appendChat('ai', `Rencana skor <b>${title}</b> (<code>cot="${cot}"</code>) selesai dibuat! Karena server GPU belum dihubungkan, pratinjau melodi diputar via Web Audio dan file siap diekspor ke <code>yue2_request.json</code>.`);
+        appendChat('ai', `Draf <b>${title}</b> (<code class="mono">cot="${cot}"</code>) ditambahkan ke Pustaka Lagu.`);
       }
 
       btn.disabled = false;
-      btn.innerHTML = `<i data-lucide="wand-2" class="w-4 h-4"></i> Buat Lagu Sekarang`;
+      btn.innerHTML = `<i data-lucide="wand-2" class="w-4 h-4"></i> Buat Lagu`;
       lucide.createIcons();
     }
 
