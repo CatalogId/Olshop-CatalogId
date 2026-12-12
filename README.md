@@ -1,4 +1,4 @@
-# StudioAI
+﻿# StudioAI
 
 Antarmuka web berbahasa Indonesia untuk menyusun lirik, tag gaya, dan skor simbolik ABC dengan alur kerja **YuE2** pada **GitHub Pages**.
 
