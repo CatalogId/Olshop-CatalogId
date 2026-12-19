@@ -1,0 +1,6 @@
+Sampel piano: acoustic_grand_piano-mp3.js
+Sumber: repositori midi-js-soundfonts (https://github.com/paulrosen/midi-js-soundfonts),
+dihasilkan dari FluidR3_GM.sf2.
+Lisensi: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/us/)
+Atribusi wajib: sebutkan FluidR3_GM sebagai sumber sampel dan tautkan lisensi di atas.
+Berkas ini tidak diubah dari sumbernya.
