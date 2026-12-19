@@ -15,3 +15,4 @@ Jangan buka lewat `file://`. Jalankan server statis:
 ```bash
 python3 -m http.server 8000
 # buka http://localhost:8000
+```
